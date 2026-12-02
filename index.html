@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Smokehouse Pantry - Backyard BBQ recipes, ingredient Nutri-Score lookup, weekly meal planner, pitmaster news, and seasonal cookbooks.">
+    <title>Smokehouse Pantry | Backyard BBQ &amp; Meal Planner</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/main.mjs"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#explore" class="brand" aria-label="Smokehouse Pantry Home">
+                <span class="brand-icon" aria-hidden="true">🔥</span>
+                <span class="brand-title">Smokehouse Pantry</span>
+            </a>
+
+            <nav class="primary-nav" aria-label="Main Navigation">
+                <button class="nav-btn active" data-view="explore">Explore</button>
+                <button class="nav-btn" data-view="planner">Planner</button>
+                <button class="nav-btn" data-view="news">Pitmaster News</button>
+                <button class="nav-btn" data-view="shop">Shop</button>
+            </nav>
+
+            <div class="header-actions">
+                <button id="timer-toggle-btn" class="action-pill" aria-label="Open Grill Timer">⏱ Timer</button>
+                <button id="cart-toggle-btn" class="action-pill" aria-label="Open Cookbook Cart">🛒 Cart (<span
+                        id="cart-count">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-layout">
+        <section class="main-viewport" aria-live="polite">
+            <!-- Search & Filter Bar -->
+            <div class="controls-bar">
+                <form id="recipe-search-form" class="search-form" role="search">
+                    <label for="search-input" class="visually-hidden">Search BBQ recipes</label>
+                    <input type="search" id="search-input" placeholder="Search chicken, ribs, burger, salmon..."
+                        required>
+                    <button type="submit" class="btn-primary">Search</button>
+                </form>
+
+                <div class="filter-pills" role="group" aria-label="Recipe Categories">
+                    <button class="pill active" data-category="Beef">Beef</button>
+                    <button class="pill" data-category="Chicken">Chicken</button>
+                    <button class="pill" data-category="Pork">Pork</button>
+                    <button class="pill" data-category="Seafood">Seafood</button>
+                    <button class="pill" data-category="Vegetarian">Vegetarian</button>
+                </div>
+            </div>
+
+            <!-- Dynamic View Container -->
+            <div id="status-banner" class="status-banner" hidden></div>
+            <div id="content-grid" class="card-grid"></div>
+        </section>
+
+        <!-- Desktop Sidebar -->
+        <aside class="sidebar" aria-label="Meal Planner and Shopping List">
+            <div class="sidebar-card">
+                <h2>Weekly Meal Planner</h2>
+                <ul id="meal-plan-list" class="planner-list">
+                    <li><strong>Mon:</strong> <span>Empty</span></li>
+                    <li><strong>Tue:</strong> <span>Empty</span></li>
+                    <li><strong>Wed:</strong> <span>Empty</span></li>
+                    <li><strong>Thu:</strong> <span>Empty</span></li>
+                    <li><strong>Fri:</strong> <span>Empty</span></li>
+                    <li><strong>Sat:</strong> <span>Empty</span></li>
+                    <li><strong>Sun:</strong> <span>Empty</span></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h2>Shopping List (<span id="shopping-count">0</span>)</h2>
+                <ul id="shopping-list" class="shopping-list">
+                    <li class="muted">Add meals to generate your grocery list.</li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Recipe Card Template -->
+    <template id="recipe-card-template">
+        <article class="card recipe-card">
+            <img class="card-img" src="" alt="" loading="lazy">
+            <div class="card-body">
+                <span class="badge"></span>
+                <h3 class="card-title"></h3>
+                <div class="card-actions">
+                    <button class="btn-secondary view-recipe-btn">View Recipe</button>
+                    <button class="btn-primary add-plan-btn">+ Plan</button>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Smokehouse Pantry | WDD 330 Web Frontend Development II</p>
+    </footer>
+</body>
+
+</html>

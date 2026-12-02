@@ -1,0 +1,38 @@
+[
+    {
+        "id": "sp-book-01",
+        "title": "Summer Smoke & Dry Rubs Guide",
+        "season": "Summer",
+        "format": "Digital PDF",
+        "price": 14.99,
+        "image": "https://themealdb.com",
+        "description": "35 competition-tested dry rub formulas and slow-smoke temperature charts for brisket, ribs, and pulled pork."
+    },
+    {
+        "id": "sp-book-02",
+        "title": "The Backyard Burger & Slider Bible",
+        "season": "All-Season",
+        "format": "Hardcover",
+        "price": 24.99,
+        "image": "https://themealdb.com",
+        "description": "Custom beef blends, smash-burger searing guides, homemade brioche buns, and signature house sauces."
+    },
+    {
+        "id": "sp-book-03",
+        "title": "Autumn Wood-Fired Poultry & Sides",
+        "season": "Fall",
+        "format": "Digital PDF",
+        "price": 12.99,
+        "image": "https://themealdb.com",
+        "description": "Spatchcocked smoked turkey, cider-glazed chicken thighs, and cast-iron skillet cornbread recipes."
+    },
+    {
+        "id": "sp-book-04",
+        "title": "Coastal Cedar-Plank Seafood Pack",
+        "season": "Spring",
+        "format": "Digital PDF",
+        "price": 11.99,
+        "image": "https://themealdb.com",
+        "description": "20 quick weeknight recipes for cedar-plank salmon, garlic shrimp skewers, and charred lemon veggies."
+    }
+]
