@@ -1,7 +1,7 @@
 import ExternalServices from './ExternalServices.mjs';
 import RecipeRenderer from './RecipeRenderer.mjs';
 
-const api = new ExternalServices('test');
+const api = new ExternalServices('7d156fc4-ecdd-49c6-aaa6-f4f3945c38c0');
 const grid = document.getElementById('content-grid');
 const template = document.getElementById('recipe-card-template');
 const statusBanner = document.getElementById('status-banner');
