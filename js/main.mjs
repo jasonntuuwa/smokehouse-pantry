@@ -5,6 +5,7 @@ import RecipeModal from './RecipeModal.mjs';
 import PlannerController from './PlannerController.mjs';
 import GrillTimer from './GrillTimer.mjs';
 import StoreController from './StoreController.mjs';
+import NewsFeed from './NewsFeed.mjs';
 
 
 const api = new ExternalServices('7d156fc4-ecdd-49c6-aaa6-f4f3945c38c0'); // paste your Guardian key here
@@ -56,15 +57,14 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
         document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const view = btn.dataset.view;
+    newsFeed.setActive(view === 'news');   // show the topic bar only on the News tab
+    document.querySelector('.controls-bar').hidden = view === 'news' || view === 'shop';
 
         try {
             if (view === 'explore') {
                 await loadBbqStyle('all');
             } else if (view === 'news') {
-                showStatus('Loading Pitmaster News...');
-                const articles = await api.fetchGrillingNews();
-                renderer.renderNews(articles);
-                showStatus('');
+                await newsFeed.show();
             } else if (view === 'shop') {
                 showStatus('Loading Seasonal Cookbooks...');
                 const products = await api.fetchCookbookCatalog();
@@ -87,6 +87,7 @@ const recipeModal = new RecipeModal(api, storage);
 const planner = new PlannerController(api, storage);
 const timer = new GrillTimer();
 const store = new StoreController(api, storage);
+const newsFeed = new NewsFeed(api, storage, grid, showStatus);
 
 // One listener on the grid handles every "View Recipe" button (event delegation)
 grid.addEventListener('click', (e) => {

@@ -79,7 +79,19 @@ export default class StorageManager {
         return this.write(KEYS.notes, all);
     }
 
-    // ---- Cart ----
+    // ---- Reading list (saved news articles) ----
+  getReadingList() {
+    return this.read('smokehouse_reading_list', []);
+  }
+
+  toggleSavedArticle(article) { // article = { id, title, url, thumb, summary }
+    const list = this.getReadingList();
+    const exists = list.some((a) => a.id === article.id);
+    const updated = exists ? list.filter((a) => a.id !== article.id) : [...list, article];
+    this.write('smokehouse_reading_list', updated);
+    return !exists; // true when the article is now saved
+  }
+  // ---- Cart ----
     getCart() {
         return this.read(KEYS.cart, []);
     }

@@ -389,3 +389,15 @@ h3 {
   border: 1px solid var(--border-subtle); border-radius: 6px;
 }
 .shopping-clear { margin-top: 0.6rem; width: 100%; }
+/* News feed */
+[hidden] { display: none !important; }
+.news-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.news-pill {
+  background: transparent; color: var(--text-primary);
+  border: 1px solid var(--border-subtle); padding: 0.45rem 0.9rem;
+  border-radius: 6px; cursor: pointer; font-family: var(--font-body); font-weight: 500;
+}
+.news-pill.active, .news-pill:hover { background-color: var(--accent-ember); border-color: var(--accent-ember); color: #fff; }
+.news-pill.saved-toggle { margin-left: auto; border-color: var(--accent-gold); color: var(--accent-gold); }
+.news-pill.saved-toggle.active, .news-pill.saved-toggle:hover { color: #fff; }
+.card-actions a.btn-secondary { text-align: center; text-decoration: none; }

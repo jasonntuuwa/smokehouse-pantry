@@ -69,9 +69,9 @@ export default class ExternalServices {
         return data.products || [];
     }
 
-    async fetchGrillingNews() {
+    async fetchGrillingNews(query = 'barbecue OR grilling') {
         const params = new URLSearchParams({
-            q: 'barbecue OR grilling',
+            q: query,
             'show-fields': 'thumbnail,trailText',
             'page-size': '8',
             'api-key': this.guardianApiKey
