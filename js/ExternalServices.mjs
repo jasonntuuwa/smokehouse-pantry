@@ -72,8 +72,9 @@ export default class ExternalServices {
     async fetchGrillingNews(query = 'barbecue OR grilling') {
         const params = new URLSearchParams({
             q: query,
+      section: 'food',   // Guardian Food section only
             'show-fields': 'thumbnail,trailText',
-            'page-size': '8',
+            'page-size': '30',
             'api-key': this.guardianApiKey
         });
         const response = await fetch(`${GUARDIAN_BASE}?${params.toString()}`);

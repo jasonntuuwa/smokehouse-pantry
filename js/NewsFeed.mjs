@@ -1,3 +1,5 @@
+// Keeps articles that actually mention barbecue-style cooking
+const RELEVANT = /barbecue|barbeque|bbq|grill|smok(e|ed|ing|y)|brisket|ribs|charcoal|skewer|kebab|pitmaster|steak|burger|sausage/i;
 // Topic name -> Guardian search query
 const TOPICS = {
   all: { label: 'All BBQ', query: 'barbecue OR grilling' },
@@ -97,7 +99,9 @@ export default class NewsFeed {
       if (!articles) {
         this.showStatus('Loading Pitmaster News...');
         const raw = await this.api.fetchGrillingNews(TOPICS[topic].query);
-        articles = raw.map((a) => this.normalize(a));
+        const all = raw.map((a) => this.normalize(a));
+        const relevant = all.filter((a) => RELEVANT.test(`${a.title} ${a.summary}`));
+        articles = (relevant.length >= 3 ? relevant : all).slice(0, 9); // fall back to Food section results
         this.cache.set(topic, articles);
       }
       // ignore late results if the user already switched topic or tab
