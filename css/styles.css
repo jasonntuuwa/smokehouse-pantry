@@ -289,3 +289,35 @@ h3 {
   outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
 }
+
+/* Recipe modal */
+.recipe-modal {
+  width: min(720px, 94vw);
+  max-height: 90vh;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.recipe-modal::backdrop { background: rgba(0, 0, 0, 0.7); }
+.modal-header { display: flex; align-items: center; gap: 0.5rem; }
+.modal-header h2 { flex: 1; margin: 0; }
+.modal-img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; margin: 1rem 0; }
+.ingredient-list, .step-list { padding-left: 1.2rem; }
+.ingredient-list li, .step-list li { margin-bottom: 0.5rem; }
+.field { margin-bottom: 0.75rem; }
+.field label { display: block; font-size: 0.9rem; color: var(--text-muted); }
+.field input, .field textarea {
+  width: 100%; padding: 0.5rem; margin-top: 0.25rem;
+  background: var(--bg-primary); color: var(--text-primary);
+  border: 1px solid var(--border-subtle); border-radius: 6px;
+}
+.nutri-badge, .allergen-badge {
+  display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.45rem;
+  border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #fff;
+}
+.allergen-badge { background: var(--border-subtle); color: var(--accent-gold); }
+.nutri-a { background: #1e8f4e; } .nutri-b { background: #7ac547; color: #111; }
+.nutri-c { background: #f4c20d; color: #111; } .nutri-d { background: #f28c28; }
+.nutri-e { background: #d62f2f; }

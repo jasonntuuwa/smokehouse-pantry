@@ -1,7 +1,8 @@
 import ExternalServices from './ExternalServices.mjs';
 import RecipeRenderer from './RecipeRenderer.mjs';
-
 import StorageManager from './StorageManager.mjs';
+import RecipeModal from './RecipeModal.mjs';
+
 
 const api = new ExternalServices('7d156fc4-ecdd-49c6-aaa6-f4f3945c38c0'); // paste your Guardian key here
 const grid = document.getElementById('content-grid');
@@ -78,4 +79,12 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
 loadBbqStyle('all'); // initial page load
 
 
-window.storage = new StorageManager(); // temporary: lets you test in the console
+const storage = new StorageManager();
+window.storage = storage;   // temporary console test, removed in step 3
+const recipeModal = new RecipeModal(api, storage);
+
+// One listener on the grid handles every "View Recipe" button (event delegation)
+grid.addEventListener('click', (e) => {
+  const btn = e.target.closest('.view-recipe-btn');
+  if (btn) recipeModal.open(btn.dataset.id);
+});
