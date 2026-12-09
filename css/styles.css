@@ -339,3 +339,43 @@ h3 {
   border: 1px solid var(--border-subtle); border-radius: 4px; cursor: pointer;
 }
 .remove-day-btn:hover { color: var(--accent-ember); border-color: var(--accent-ember); }
+/* Grill timer */
+.timer-panel {
+  width: min(360px, 92vw);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-align: center;
+}
+.timer-panel::backdrop { background: rgba(0, 0, 0, 0.7); }
+.timer-ring { position: relative; width: 200px; height: 200px; margin: 1rem auto; }
+.timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg, .ring-progress { fill: none; stroke-width: 8; }
+.ring-bg { stroke: var(--border-subtle); }
+.ring-progress { stroke: var(--accent-ember); stroke-linecap: round; transition: stroke-dashoffset 0.25s linear; }
+.timer-panel.done .ring-progress { stroke: var(--accent-gold); }
+.timer-display {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-heading); font-size: 2.4rem;
+}
+.timer-presets, .timer-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+
+/* Cart drawer */
+.cart-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 200; }
+.cart-drawer {
+  position: fixed; top: 0; right: 0; height: 100%; width: min(380px, 100vw);
+  background: var(--bg-surface); border-left: 1px solid var(--border-subtle);
+  z-index: 210; display: flex; flex-direction: column; padding: 1rem;
+  transform: translateX(100%); visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+.cart-drawer.open { transform: none; visibility: visible; }
+.cart-header { display: flex; justify-content: space-between; align-items: center; }
+.cart-header h2 { margin: 0; }
+.cart-items { list-style: none; padding: 0; margin: 1rem 0; flex: 1; overflow-y: auto; }
+.cart-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border-subtle); }
+.cart-item-info { flex: 1; display: flex; flex-direction: column; }
+.cart-footer { border-top: 1px solid var(--border-subtle); padding-top: 0.75rem; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }

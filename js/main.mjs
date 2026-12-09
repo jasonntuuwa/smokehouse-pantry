@@ -3,6 +3,8 @@ import RecipeRenderer from './RecipeRenderer.mjs';
 import StorageManager from './StorageManager.mjs';
 import RecipeModal from './RecipeModal.mjs';
 import PlannerController from './PlannerController.mjs';
+import GrillTimer from './GrillTimer.mjs';
+import StoreController from './StoreController.mjs';
 
 
 const api = new ExternalServices('7d156fc4-ecdd-49c6-aaa6-f4f3945c38c0'); // paste your Guardian key here
@@ -83,6 +85,8 @@ loadBbqStyle('all'); // initial page load
 const storage = new StorageManager();
 const recipeModal = new RecipeModal(api, storage);
 const planner = new PlannerController(api, storage);
+const timer = new GrillTimer();
+const store = new StoreController(api, storage);
 
 // One listener on the grid handles every "View Recipe" button (event delegation)
 grid.addEventListener('click', (e) => {
@@ -94,4 +98,13 @@ grid.addEventListener('click', (e) => {
 grid.addEventListener('click', (e) => {
   const btn = e.target.closest('.add-plan-btn');
   if (btn) planner.openPicker({ id: btn.dataset.id, title: btn.dataset.title });
+});
+
+// "Add to Cart" buttons on the Shop view (same delegation pattern)
+grid.addEventListener('click', (e) => {
+  const btn = e.target.closest('.add-cart-btn');
+  if (!btn) return;
+  store.add(btn.dataset.id);
+  btn.textContent = 'Added \u2713';
+  setTimeout(() => { btn.textContent = 'Add to Cart'; }, 1200);
 });

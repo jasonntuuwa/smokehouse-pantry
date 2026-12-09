@@ -113,6 +113,47 @@
     <button type="button" id="day-picker-cancel" class="btn-secondary">Cancel</button>
   </dialog>
 
+  <dialog id="timer-panel" class="timer-panel" aria-label="Grill timer">
+    <h3>Grill Timer</h3>
+    <div class="timer-ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+        <circle id="timer-ring-progress" class="ring-progress" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <span id="timer-display" class="timer-display" role="timer">10:00</span>
+    </div>
+    <div class="timer-presets">
+      <button type="button" class="btn-secondary timer-preset" data-min="5">5 min</button>
+      <button type="button" class="btn-secondary timer-preset" data-min="10">10 min</button>
+      <button type="button" class="btn-secondary timer-preset" data-min="20">20 min</button>
+      <button type="button" class="btn-secondary timer-preset" data-min="30">30 min</button>
+    </div>
+    <div class="field">
+      <label>Custom minutes
+        <input id="timer-minutes" type="number" min="1" max="600" value="10">
+      </label>
+    </div>
+    <div class="timer-controls">
+      <button type="button" id="timer-start-btn" class="btn-primary">Start</button>
+      <button type="button" id="timer-reset-btn" class="btn-secondary">Reset</button>
+      <button type="button" id="timer-close-btn" class="btn-secondary">Close</button>
+    </div>
+  </dialog>
+
+  <div id="cart-overlay" class="cart-overlay" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Cookbook cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Cookbook Cart</h2>
+      <button type="button" id="cart-close-btn" class="btn-secondary">Close</button>
+    </div>
+    <ul id="cart-items" class="cart-items"></ul>
+    <div class="cart-footer">
+      <p>Total: <strong id="cart-total">$0.00</strong></p>
+      <button type="button" id="checkout-btn" class="btn-primary" disabled>Checkout</button>
+      <p id="cart-message" class="muted" role="status"></p>
+    </div>
+  </aside>
+
   <footer class="site-footer">
         <p>&copy; 2026 Smokehouse Pantry | WDD 330 Web Frontend Development II</p>
     </footer>
