@@ -2,6 +2,7 @@ import ExternalServices from './ExternalServices.mjs';
 import RecipeRenderer from './RecipeRenderer.mjs';
 import StorageManager from './StorageManager.mjs';
 import RecipeModal from './RecipeModal.mjs';
+import PlannerController from './PlannerController.mjs';
 
 
 const api = new ExternalServices('7d156fc4-ecdd-49c6-aaa6-f4f3945c38c0'); // paste your Guardian key here
@@ -80,11 +81,17 @@ loadBbqStyle('all'); // initial page load
 
 
 const storage = new StorageManager();
-window.storage = storage;   // temporary console test, removed in step 3
 const recipeModal = new RecipeModal(api, storage);
+const planner = new PlannerController(api, storage);
 
 // One listener on the grid handles every "View Recipe" button (event delegation)
 grid.addEventListener('click', (e) => {
   const btn = e.target.closest('.view-recipe-btn');
   if (btn) recipeModal.open(btn.dataset.id);
+});
+
+// "+ Plan" buttons open the day picker (same delegation pattern as View Recipe)
+grid.addEventListener('click', (e) => {
+  const btn = e.target.closest('.add-plan-btn');
+  if (btn) planner.openPicker({ id: btn.dataset.id, title: btn.dataset.title });
 });

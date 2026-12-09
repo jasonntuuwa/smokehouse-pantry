@@ -321,3 +321,21 @@ h3 {
 .nutri-a { background: #1e8f4e; } .nutri-b { background: #7ac547; color: #111; }
 .nutri-c { background: #f4c20d; color: #111; } .nutri-d { background: #f28c28; }
 .nutri-e { background: #d62f2f; }
+/* Day picker and planner sidebar */
+.day-picker {
+  width: min(360px, 92vw);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.day-picker::backdrop { background: rgba(0, 0, 0, 0.7); }
+.day-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 1rem 0; }
+.planner-list li { align-items: center; gap: 0.5rem; }
+.planner-list .plan-meal, .planner-list .muted { flex: 1; text-align: right; }
+.remove-day-btn {
+  background: transparent; color: var(--text-muted);
+  border: 1px solid var(--border-subtle); border-radius: 4px; cursor: pointer;
+}
+.remove-day-btn:hover { color: var(--accent-ember); border-color: var(--accent-ember); }
