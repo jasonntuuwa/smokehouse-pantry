@@ -379,3 +379,13 @@ h3 {
 .cart-item-info { flex: 1; display: flex; flex-direction: column; }
 .cart-footer { border-top: 1px solid var(--border-subtle); padding-top: 0.75rem; }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Shopping list extras */
+.shop-label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.shop-item.checked span { text-decoration: line-through; color: var(--text-muted); }
+.shopping-add { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.shopping-add input {
+  flex: 1; min-width: 0; padding: 0.45rem 0.6rem;
+  background: var(--bg-primary); color: var(--text-primary);
+  border: 1px solid var(--border-subtle); border-radius: 6px;
+}
+.shopping-clear { margin-top: 0.6rem; width: 100%; }
