@@ -1,10 +1,10 @@
-const MEALDB_BASE = 'https://www.themealdb.com/api/json/v1/1'; 
-const OFF_BASE = 'https://world.openfoodfacts.org/cgi/search.pl'; 
-const GUARDIAN_BASE = 'https://content.guardianapis.com/search'; 
+const MEALDB_BASE = 'https://www.themealdb.com/api/json/v1/1';
+const OFF_BASE = 'https://world.openfoodfacts.org/cgi/search.pl';
+const GUARDIAN_BASE = 'https://content.guardianapis.com/search';
 
 export default class ExternalServices {
     constructor(guardianApiKey = 'test') {
-        this.guardianApiKey = guardianApiKey; // 
+        this.guardianApiKey = guardianApiKey;
     }
 
     async searchMealsByName(query) {
@@ -12,7 +12,30 @@ export default class ExternalServices {
         const response = await fetch(url);
         if (!response.ok) throw new Error('Failed to fetch recipes from TheMealDB');
         const data = await response.json();
-        return data.meals || []; 
+        return data.meals || [];
+    }
+
+    // BBQ style -> targeted keywords, fetched in parallel, deduplicated by idMeal
+    async fetchBbqMeals(style = 'all') {
+        const keywordMap = {
+            all: ['bbq', 'grill', 'ribs', 'burger', 'smoked', 'salmon'],
+            ribs: ['ribs', 'pulled pork', 'bbq pork'],
+            burger: ['burger'],
+            grill: ['grill', 'smoked', 'skewers', 'kebab'],
+            steak: ['steak', 'brisket', 'roast beef'],
+            fish: ['smoked haddock', 'salmon', 'grilled fish', 'mackerel', 'trout']
+        };
+
+        const keywords = keywordMap[style] || keywordMap.all; // unknown style falls back to all
+        const results = await Promise.all(keywords.map((word) => this.searchMealsByName(word)));
+
+        const uniqueMeals = new Map(); // Map keyed by idMeal removes duplicates
+        results.flat().forEach((meal) => {
+            if (meal && !uniqueMeals.has(meal.idMeal)) {
+                uniqueMeals.set(meal.idMeal, meal);
+            }
+        });
+        return Array.from(uniqueMeals.values());
     }
 
     async filterMealsByCategory(category) {
@@ -60,7 +83,7 @@ export default class ExternalServices {
     }
 
     async fetchCookbookCatalog() {
-        const response = await fetch('./data/products.json'); // local file
+        const response = await fetch('./data/products.json');
         if (!response.ok) throw new Error('Failed to load cookbook catalog');
         return response.json();
     }

@@ -1,7 +1,7 @@
 import ExternalServices from './ExternalServices.mjs';
 import RecipeRenderer from './RecipeRenderer.mjs';
 
-const api = new ExternalServices('7d156fc4-ecdd-49c6-aaa6-f4f3945c38c0');
+const api = new ExternalServices('7d156fc4-ecdd-49c6-aaa6-f4f3945c38c0'); // paste your Guardian key here
 const grid = document.getElementById('content-grid');
 const template = document.getElementById('recipe-card-template');
 const statusBanner = document.getElementById('status-banner');
@@ -12,11 +12,11 @@ function showStatus(message) {
     statusBanner.hidden = !message;
 }
 
-async function loadCategory(category) {
+async function loadBbqStyle(style = 'all') {
     try {
-        showStatus(`Loading ${category} recipes...`);
-        const meals = await api.filterMealsByCategory(category);
-        renderer.renderRecipes(meals.slice(0, 12), category);
+        showStatus('Loading BBQ recipes...');
+        const meals = await api.fetchBbqMeals(style);
+        renderer.renderRecipes(meals.slice(0, 12), 'Smokehouse BBQ'); // fallback badge label
         showStatus('');
     } catch (err) {
         showStatus(err.message);
@@ -41,7 +41,7 @@ document.querySelectorAll('.pill').forEach((pill) => {
     pill.addEventListener('click', () => {
         document.querySelectorAll('.pill').forEach((btn) => btn.classList.remove('active'));
         pill.classList.add('active');
-        loadCategory(pill.dataset.category);
+        loadBbqStyle(pill.dataset.bbq); // reads data-bbq from the button
     });
 });
 
@@ -53,7 +53,7 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
 
         try {
             if (view === 'explore') {
-                await loadCategory('Beef');
+                await loadBbqStyle('all');
             } else if (view === 'news') {
                 showStatus('Loading Pitmaster News...');
                 const articles = await api.fetchGrillingNews();
@@ -73,4 +73,4 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
     });
 });
 
-loadCategory('Beef');
+loadBbqStyle('all'); // initial page load
