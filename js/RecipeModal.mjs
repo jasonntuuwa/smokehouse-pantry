@@ -42,10 +42,16 @@ export default class RecipeModal {
 
   // Split instructions into steps (by line; fall back to sentences)
   getSteps(meal) {
-    const text = meal.strInstructions || '';
-    let steps = text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    const text = (meal.strInstructions || '').replace(/\r/g, '');
+    // remove "STEP 1", "Step 2:" labels anywhere, replacing each with a line break
+    const cleaned = text.replace(/\s*\bstep\s*\d+\s*[:.\-]?\s*/gi, '\n');
+    const clean = (s) => s.trim().replace(/^\d+\s*[.):-]\s+/, ''); // strip leading "1. " numbering
+    const keep = (s) => s.length > 3 && !/^\d+$/.test(s);          // drop empty or tiny fragments
+
+    let steps = cleaned.split('\n').map(clean).filter(keep);
     if (steps.length < 3) {
-      steps = text.split(/(?<=\.)\s+/).map((s) => s.trim()).filter(Boolean);
+      // one big paragraph: split into sentences instead
+      steps = cleaned.split(/(?<=[.!?])\s+/).map(clean).filter(keep);
     }
     return steps;
   }
