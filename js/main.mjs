@@ -1,6 +1,8 @@
 import ExternalServices from './ExternalServices.mjs';
 import RecipeRenderer from './RecipeRenderer.mjs';
 
+import StorageManager from './StorageManager.mjs';
+
 const api = new ExternalServices('7d156fc4-ecdd-49c6-aaa6-f4f3945c38c0'); // paste your Guardian key here
 const grid = document.getElementById('content-grid');
 const template = document.getElementById('recipe-card-template');
@@ -74,3 +76,6 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
 });
 
 loadBbqStyle('all'); // initial page load
+
+
+window.storage = new StorageManager(); // temporary: lets you test in the console
