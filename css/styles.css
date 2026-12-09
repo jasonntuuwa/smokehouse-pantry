@@ -401,3 +401,10 @@ h3 {
 .news-pill.saved-toggle { margin-left: auto; border-color: var(--accent-gold); color: var(--accent-gold); }
 .news-pill.saved-toggle.active, .news-pill.saved-toggle:hover { color: #fff; }
 .card-actions a.btn-secondary { text-align: center; text-decoration: none; }
+/* Checkout form */
+.checkout-form { margin: 0.5rem 0; }
+.checkout-form .field { margin-bottom: 0.6rem; }
+.field-error { display: block; min-height: 1.1rem; color: #ff8a6b; font-size: 0.8rem; }
+.field input[aria-invalid="true"] { border-color: var(--accent-ember); }
+.checkout-form .btn-primary { width: 100%; }
+.cart-footer { max-height: 60vh; overflow-y: auto; }

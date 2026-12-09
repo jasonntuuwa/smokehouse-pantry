@@ -11,6 +11,11 @@ export default class StoreController {
     this.api = api;
     this.storage = storage;
     this.catalog = [];
+    this.catalogError = '';
+    this.format = 'all';        // current Shop format filter
+    this.renderer = null;       // set by showShop()
+    this.shopActive = false;
+
     this.drawer = document.getElementById('cart-drawer');
     this.overlay = document.getElementById('cart-overlay');
     this.itemsList = document.getElementById('cart-items');
@@ -18,6 +23,21 @@ export default class StoreController {
     this.countEl = document.getElementById('cart-count');
     this.messageEl = document.getElementById('cart-message');
     this.checkoutBtn = document.getElementById('checkout-btn');
+    this.shopToolbar = document.getElementById('shop-toolbar');
+
+    // checkout form fields
+    this.form = document.getElementById('checkout-form');
+    this.fields = {
+      name: document.getElementById('checkout-name'),
+      email: document.getElementById('checkout-email'),
+      address: document.getElementById('checkout-address')
+    };
+    this.errorEls = {
+      name: document.getElementById('checkout-name-error'),
+      email: document.getElementById('checkout-email-error'),
+      address: document.getElementById('checkout-address-error')
+    };
+    this.addressField = document.getElementById('checkout-address-field');
 
     document.getElementById('cart-toggle-btn').addEventListener('click', () => this.open());
     document.getElementById('cart-close-btn').addEventListener('click', () => this.close());
@@ -25,7 +45,16 @@ export default class StoreController {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') this.close();
     });
-    this.checkoutBtn.addEventListener('click', () => this.checkout());
+
+    // submit runs validation, then the simulated checkout
+    this.form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      this.checkout();
+    });
+    // clear a field's error as soon as the user edits it
+    Object.keys(this.fields).forEach((key) => {
+      this.fields[key].addEventListener('input', () => this.showError(key, ''));
+    });
 
     // one listener handles every + and remove button in the cart
     this.itemsList.addEventListener('click', (e) => {
@@ -37,18 +66,58 @@ export default class StoreController {
     });
 
     this.render(); // shows the saved cart count right away
-    this.loadCatalog();
+    this.catalogReady = this.loadCatalog();
   }
 
   async loadCatalog() {
     try {
       this.catalog = await this.api.fetchCookbookCatalog();
     } catch (err) {
+      this.catalogError = err.message;
       this.messageEl.textContent = err.message;
     }
     this.render();
   }
 
+  // ---- Shop view: format filters ----
+  setShopActive(active) {
+    this.shopActive = active;
+    this.shopToolbar.hidden = !active;
+  }
+
+  async showShop(renderer) {
+    this.renderer = renderer;
+    await this.catalogReady;
+    if (!this.catalog.length) throw new Error(this.catalogError || 'Failed to load cookbook catalog');
+    this.setShopActive(true);
+    this.buildShopToolbar();
+    this.renderShop();
+  }
+
+  buildShopToolbar() {
+    this.shopToolbar.replaceChildren();
+    const formats = ['all', ...new Set(this.catalog.map((p) => p.format))];
+    formats.forEach((format) => {
+      const btn = el('button', 'news-pill', format === 'all' ? 'All Formats' : format);
+      btn.type = 'button';
+      btn.classList.toggle('active', format === this.format);
+      btn.addEventListener('click', () => {
+        this.format = format;
+        this.buildShopToolbar();
+        this.renderShop();
+      });
+      this.shopToolbar.append(btn);
+    });
+  }
+
+  renderShop() {
+    const products = this.format === 'all'
+      ? this.catalog
+      : this.catalog.filter((p) => p.format === this.format);
+    this.renderer.renderProducts(products);
+  }
+
+  // ---- Cart drawer ----
   open() {
     this.drawer.classList.add('open');
     this.drawer.setAttribute('aria-hidden', 'false');
@@ -65,6 +134,14 @@ export default class StoreController {
     this.storage.addToCart(id);
     this.messageEl.textContent = '';
     this.render();
+  }
+
+  // True when the cart holds a physical (Hardcover) book, so an address is needed
+  needsShipping() {
+    return this.storage.getCart().some((entry) => {
+      const product = this.catalog.find((p) => p.id === entry.id);
+      return product && product.format === 'Hardcover';
+    });
   }
 
   render() {
@@ -100,14 +177,47 @@ export default class StoreController {
     this.countEl.textContent = count;
     this.totalEl.textContent = `$${total.toFixed(2)}`;
     this.checkoutBtn.disabled = cart.length === 0;
+    this.addressField.hidden = !this.needsShipping(); // address only for hardcover orders
   }
 
-  // Simulated checkout: no payment, just an order confirmation
+  // ---- Checkout validation ----
+  showError(key, message) {
+    this.errorEls[key].textContent = message;
+    this.fields[key].setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+
+  validate() {
+    const errors = {};
+    const name = this.fields.name.value.trim();
+    const email = this.fields.email.value.trim();
+    const address = this.fields.address.value.trim();
+
+    if (name.length < 2) errors.name = 'Please enter your full name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'Please enter a valid email address.';
+    if (this.needsShipping() && address.length < 8) {
+      errors.address = 'Please enter a shipping address for hardcover books.';
+    }
+    return errors;
+  }
+
+  // Simulated checkout: validates the form, then shows an order confirmation (no payment)
   checkout() {
     if (!this.storage.getCart().length) return;
+
+    const errors = this.validate();
+    ['name', 'email', 'address'].forEach((key) => this.showError(key, errors[key] || ''));
+    const firstBad = ['name', 'email', 'address'].find((key) => errors[key]);
+    if (firstBad) {
+      this.fields[firstBad].focus(); // move keyboard focus to the first problem
+      this.messageEl.textContent = 'Please fix the highlighted fields.';
+      return;
+    }
+
+    const email = this.fields.email.value.trim();
     const orderNumber = `SP-${Date.now().toString().slice(-6)}`;
     this.storage.clearCart();
+    this.form.reset();
     this.render();
-    this.messageEl.textContent = `Order ${orderNumber} placed! (Simulated checkout, no payment taken.)`;
+    this.messageEl.textContent = `Order ${orderNumber} placed! A confirmation would be sent to ${email}. (Simulated checkout, no payment taken.)`;
   }
 }

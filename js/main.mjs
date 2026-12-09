@@ -57,7 +57,8 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
         document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const view = btn.dataset.view;
-    newsFeed.setActive(view === 'news');   // show the topic bar only on the News tab
+    newsFeed.setActive(view === 'news');
+    store.setShopActive(view === 'shop');   // show the topic bar only on the News tab
     document.querySelector('.controls-bar').hidden = view === 'news' || view === 'shop';
 
         try {
@@ -66,10 +67,7 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
             } else if (view === 'news') {
                 await newsFeed.show();
             } else if (view === 'shop') {
-                showStatus('Loading Seasonal Cookbooks...');
-                const products = await api.fetchCookbookCatalog();
-                renderer.renderProducts(products);
-                showStatus('');
+                await store.showShop(renderer);
             } else if (view === 'planner') {
                 showStatus('Weekly Planner view active in sidebar.');
             }
