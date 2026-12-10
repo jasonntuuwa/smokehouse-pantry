@@ -5,7 +5,7 @@
         "season": "Summer",
         "format": "Digital PDF",
         "price": 14.99,
-        "image": "images/placeholder.svg",
+        "image": "images/book-smoke-rubs.svg",
         "description": "35 competition-tested dry rub formulas and slow-smoke temperature charts for brisket, ribs, and pulled pork."
     },
     {
@@ -14,7 +14,7 @@
         "season": "All-Season",
         "format": "Hardcover",
         "price": 24.99,
-        "image": "images/placeholder.svg",
+        "image": "images/book-burger-bible.svg",
         "description": "Custom beef blends, smash-burger searing guides, homemade brioche buns, and signature house sauces."
     },
     {
@@ -23,7 +23,7 @@
         "season": "Fall",
         "format": "Digital PDF",
         "price": 12.99,
-        "image": "images/placeholder.svg",
+        "image": "images/book-autumn-poultry.svg",
         "description": "Spatchcocked smoked turkey, cider-glazed chicken thighs, and cast-iron skillet cornbread recipes."
     },
     {
@@ -32,7 +32,7 @@
         "season": "Spring",
         "format": "Digital PDF",
         "price": 11.99,
-        "image": "images/placeholder.svg",
+        "image": "images/book-coastal-seafood.svg",
         "description": "20 quick weeknight recipes for cedar-plank salmon, garlic shrimp skewers, and charred lemon veggies."
     }
 ]

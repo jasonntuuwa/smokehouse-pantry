@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img">
+  <title>Autumn Wood-Fired Poultry and Sides</title>
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".75">
+      <stop offset="0" stop-color="#3A2C27"/>
+      <stop offset="1" stop-color="#1E1E24"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="236" rx="74" ry="7" fill="#000" opacity=".35"/>
+  <rect x="130" y="24" width="140" height="206" rx="6" fill="#8A3B12"/>
+  <rect x="130" y="24" width="14" height="206" rx="6" fill="#6B2D0D"/>
+  <rect x="138" y="24" width="6" height="206" fill="#6B2D0D"/>
+  <g>
+    <path d="M158 68 q-2 -22 20 -18 q2 22 -20 18 z" fill="#F29F05"/>
+    <path d="M160 66 q8 -6 16 -14" fill="none" stroke="#8A3B12" stroke-width="1.5"/>
+    <g transform="rotate(-35 207 92)">
+      <ellipse cx="192" cy="92" rx="30" ry="21" fill="#D9822B"/>
+      <ellipse cx="184" cy="86" rx="12" ry="7" fill="#F29F05" opacity=".7"/>
+      <rect x="216" y="88" width="30" height="8" rx="4" fill="#F8F9FA"/>
+      <circle cx="248" cy="85" r="6.5" fill="#F8F9FA"/>
+      <circle cx="248" cy="99" r="6.5" fill="#F8F9FA"/>
+    </g>
+  </g>
+  <rect x="160" y="146" width="94" height="2" fill="#F29F05"/>
+  <text x="207" y="164" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-weight="700" fill="#FFFFFF">AUTUMN</text>
+  <text x="207" y="179" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-weight="700" fill="#FFFFFF">WOOD-FIRED</text>
+  <text x="207" y="194" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-weight="700" fill="#FFFFFF">POULTRY &amp;</text>
+  <text x="207" y="209" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-weight="700" fill="#FFFFFF">SIDES</text>
+  <text x="200" y="256" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#F29F05">DIGITAL PDF</text>
+  <text x="200" y="274" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2" fill="#B8BCC8">FALL</text>
+</svg>
