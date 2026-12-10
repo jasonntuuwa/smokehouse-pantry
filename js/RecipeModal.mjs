@@ -46,7 +46,7 @@ export default class RecipeModal {
   getSteps(meal) {
     const text = (meal.strInstructions || '').replace(/\r/g, '');
     // remove "STEP 1", "Step 2:" labels anywhere, replacing each with a line break
-    const cleaned = text.replace(/\s*\bstep\s*\d+\s*[:.\-]?\s*/gi, '\n');
+    const cleaned = text.replace(/\s*\bstep\s*\d+\s*[:.-]?\s*/gi, '\n');
     const clean = (s) => s.trim().replace(/^\d+\s*[.):-]\s+/, ''); // strip leading "1. " numbering
     const keep = (s) => s.length > 3 && !/^\d+$/.test(s);          // drop empty or tiny fragments
 

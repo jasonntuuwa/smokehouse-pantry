@@ -1,0 +1,27 @@
+{
+  "name": "smokehouse-pantry",
+  "version": "1.0.0",
+  "description": "WDD 330 Final Project - Backyard BBQ, Grilling &amp; Meal-Prep Web Application",
+  "main": "eslint.config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jasonntuuwa/smokehouse-pantry.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/jasonntuuwa/smokehouse-pantry/issues"
+  },
+  "homepage": "https://github.com/jasonntuuwa/smokehouse-pantry#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}

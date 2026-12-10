@@ -89,7 +89,7 @@ loadBbqStyle('all'); // initial page load
 const storage = new StorageManager();
 const recipeModal = new RecipeModal(api, storage);
 const planner = new PlannerController(api, storage);
-const timer = new GrillTimer();
+new GrillTimer(); // sets up its own button listeners
 const store = new StoreController(api, storage);
 const newsFeed = new NewsFeed(api, storage, grid, showStatus);
 
