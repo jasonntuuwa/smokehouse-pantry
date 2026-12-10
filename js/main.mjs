@@ -21,6 +21,7 @@ function showStatus(message) {
 }
 
 async function loadBbqStyle(style = 'all') {
+  document.getElementById('favorites-btn')?.classList.remove('active'); // leaving the favorites view
     try {
         showStatus('Loading BBQ recipes...');
         const meals = await api.fetchBbqMeals(style);
@@ -35,6 +36,7 @@ document.getElementById('recipe-search-form').addEventListener('submit', async (
     e.preventDefault();
     const query = document.getElementById('search-input').value.trim();
     if (!query) return;
+  document.getElementById('favorites-btn')?.classList.remove('active');
     try {
         showStatus(`Searching for "${query}"...`);
         const meals = await api.searchMealsByName(query);
@@ -112,3 +114,48 @@ grid.addEventListener('click', (e) => {
   btn.textContent = 'Added \u2713';
   setTimeout(() => { btn.textContent = 'Add to Cart'; }, 1200);
 });
+
+// ---- Favorites view ----
+const favoritesBtn = document.getElementById('favorites-btn');
+const favoritesCount = document.getElementById('favorites-count');
+
+function updateFavoritesCount() {
+  favoritesCount.textContent = storage.getFavorites().length;
+}
+
+async function loadFavorites() {
+  const ids = storage.getFavorites();
+  updateFavoritesCount();
+  document.querySelectorAll('.pill').forEach((btn) => btn.classList.remove('active'));
+  favoritesBtn.classList.add('active');
+
+  if (!ids.length) {
+    const msg = document.createElement('p');
+    msg.className = 'muted';
+    msg.textContent = 'No favorites yet. Open a recipe and click "Favorite".';
+    grid.replaceChildren(msg);
+    showStatus('');
+    return;
+  }
+
+  try {
+    showStatus('Loading favorites...');
+    const results = await Promise.allSettled(ids.map((id) => api.getMealById(id)));
+    const meals = results.filter((r) => r.status === 'fulfilled' && r.value).map((r) => r.value);
+    if (!favoritesBtn.classList.contains('active')) return; // user already left the favorites view
+    renderer.renderRecipes(meals, 'Favorite');
+    showStatus('');
+  } catch (err) {
+    showStatus(err.message);
+  }
+}
+
+favoritesBtn.addEventListener('click', loadFavorites);
+
+// when the recipe window closes, refresh the count (and the list if a favorite was removed)
+document.getElementById('recipe-modal').addEventListener('close', () => {
+  updateFavoritesCount();
+  if (favoritesBtn.classList.contains('active')) loadFavorites();
+});
+
+updateFavoritesCount();
