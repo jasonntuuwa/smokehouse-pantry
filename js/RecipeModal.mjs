@@ -82,7 +82,7 @@ export default class RecipeModal {
     root.append(header);
 
     const img = el('img', 'modal-img');
-    img.src = meal.strMealThumb;
+    img.src = `${meal.strMealThumb}/large`; // 500px version for the recipe window
     img.alt = meal.strMeal;
     root.append(img);
 

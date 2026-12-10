@@ -38,14 +38,6 @@ export default class ExternalServices {
         return Array.from(uniqueMeals.values());
     }
 
-    async filterMealsByCategory(category) {
-        const url = `${MEALDB_BASE}/filter.php?c=${encodeURIComponent(category)}`;
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('Failed to filter recipes by category');
-        const data = await response.json();
-        return data.meals || [];
-    }
-
     async getMealById(id) {
         const url = `${MEALDB_BASE}/lookup.php?i=${encodeURIComponent(id)}`;
         const response = await fetch(url);
