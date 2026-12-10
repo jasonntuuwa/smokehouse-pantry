@@ -1,3 +1,5 @@
+import { showToast } from './Toast.mjs';
+
 // Keeps articles that actually mention barbecue-style cooking
 const RELEVANT = /barbecue|barbeque|bbq|grill|smok(e|ed|ing|y)|brisket|ribs|charcoal|skewer|kebab|pitmaster|steak|burger|sausage/i;
 // Topic name -> Guardian search query
@@ -150,7 +152,8 @@ export default class NewsFeed {
     };
     label();
     saveBtn.addEventListener('click', () => {
-      this.storage.toggleSavedArticle(article);
+      const nowSaved = this.storage.toggleSavedArticle(article);
+      showToast(nowSaved ? 'Saved to reading list' : 'Removed from reading list');
       this.updateToolbar();
       if (this.savedMode) this.renderArticles(this.storage.getReadingList()); // removed card disappears
       else label();

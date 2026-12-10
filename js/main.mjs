@@ -6,6 +6,7 @@ import PlannerController from './PlannerController.mjs';
 import GrillTimer from './GrillTimer.mjs';
 import StoreController from './StoreController.mjs';
 import NewsFeed from './NewsFeed.mjs';
+import { showToast } from './Toast.mjs';
 
 
 const api = new ExternalServices('7d156fc4-ecdd-49c6-aaa6-f4f3945c38c0'); // paste your Guardian key here
@@ -57,6 +58,8 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
         document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const view = btn.dataset.view;
+    // keep the top nav and the mobile bottom nav highlighted together
+    document.querySelectorAll(`.nav-btn[data-view="${view}"]`).forEach((b) => b.classList.add('active'));
     newsFeed.setActive(view === 'news');
     store.setShopActive(view === 'shop');   // show the topic bar only on the News tab
     document.querySelector('.controls-bar').hidden = view === 'news' || view === 'shop';
@@ -69,7 +72,8 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
             } else if (view === 'shop') {
                 await store.showShop(renderer);
             } else if (view === 'planner') {
-                showStatus('Weekly Planner view active in sidebar.');
+                showStatus('');
+        document.querySelector('.sidebar').scrollIntoView({ behavior: 'smooth' }); // jump to planner and shopping list
             }
         } catch (err) {
             showStatus(err.message);
@@ -104,6 +108,7 @@ grid.addEventListener('click', (e) => {
   const btn = e.target.closest('.add-cart-btn');
   if (!btn) return;
   store.add(btn.dataset.id);
+  showToast(`Added "${btn.closest('.card').querySelector('.card-title').textContent}" to cart`);
   btn.textContent = 'Added \u2713';
   setTimeout(() => { btn.textContent = 'Add to Cart'; }, 1200);
 });

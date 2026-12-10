@@ -1,3 +1,5 @@
+import { showToast } from './Toast.mjs';
+
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // Builds an element safely (textContent, no innerHTML)
@@ -118,6 +120,7 @@ export default class PlannerController {
 
   assign(day, meal) {
     this.storage.setMealForDay(day, { id: meal.id, title: meal.title });
+    showToast(`Planned "${meal.title}" for ${day}`);
     this.renderPlan();
     this.refreshShoppingList();
   }

@@ -1,3 +1,5 @@
+import { showToast } from './Toast.mjs';
+
 // Small helper: builds an element safely (textContent, no innerHTML)
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -70,7 +72,8 @@ export default class RecipeModal {
     };
     updateFav();
     favBtn.addEventListener('click', () => {
-      this.storage.toggleFavorite(meal.idMeal);
+      const favs = this.storage.toggleFavorite(meal.idMeal);
+      showToast(favs.includes(meal.idMeal) ? 'Added to favorites' : 'Removed from favorites');
       updateFav();
     });
     const closeBtn = el('button', 'btn-secondary', 'Close');
