@@ -444,3 +444,31 @@ h3 {
 /* Favorites button */
 .favorites-btn { border-color: var(--accent-gold); color: var(--accent-gold); }
 .favorites-btn.active, .favorites-btn:hover { color: #fff; }
+/* Accessibility fixes (WAVE contrast errors) */
+:root { --accent-ember-strong: #C2410C; } /* darker orange: white text passes 4.5:1 */
+.nav-btn.active, .pill.active, .nav-btn:hover, .pill:hover,
+.news-pill.active, .news-pill:hover, .btn-primary {
+  background-color: var(--accent-ember-strong);
+  border-color: var(--accent-ember-strong);
+}
+.nutri-a { background: #17743f; }
+.nutri-d { background: #f28c28; color: #111; }
+::placeholder { color: var(--text-muted); opacity: 1; }
+
+/* Skip link: hidden until it gets keyboard focus */
+.skip-link { position: absolute; left: -999px; top: 0; }
+.skip-link:focus {
+  left: 1rem; top: 1rem; z-index: 300;
+  background: var(--bg-surface); color: var(--text-primary);
+  padding: 0.5rem 1rem; border: 2px solid var(--accent-gold); border-radius: 6px;
+}
+
+/* Respect the "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
