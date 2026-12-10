@@ -472,3 +472,4 @@ h3 {
     scroll-behavior: auto !important;
   }
 }
+.skip-link { color: var(--text-primary); background: var(--bg-surface); padding: 0.5rem 1rem; }
