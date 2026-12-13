@@ -475,3 +475,5 @@ h3 {
 .skip-link { color: var(--text-primary); background: var(--bg-surface); padding: 0.5rem 1rem; }
 
 .brand-icon img { display: block; }
+
+.bottom-nav img { display: block; }

@@ -13,7 +13,7 @@ export default class ExternalServices {
         if (!response.ok) throw new Error('Failed to fetch recipes from TheMealDB');
         const data = await response.json();
         return data.meals || [];
-    }
+    } 
 
     // BBQ style -> targeted keywords, fetched in parallel, deduplicated by idMeal
     async fetchBbqMeals(style = 'all') {

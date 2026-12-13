@@ -16,7 +16,7 @@ export default class StorageManager {
             return fallback;
         }
     }
-
+ 
     // Safe write: catches errors (storage full, private mode)
     write(key, value) {
         try {

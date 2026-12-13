@@ -8,7 +8,7 @@ function el(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
-}
+} 
 
 export default class PlannerController {
   constructor(api, storage) {
